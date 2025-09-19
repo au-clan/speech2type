@@ -9,6 +9,11 @@ venv/
 .venv/
 pip-log.txt
 pip-delete-this-directory.txt
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 .eggs/
 *.egg-info/
 *.egg

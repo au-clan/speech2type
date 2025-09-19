@@ -719,11 +719,6 @@ func initHTTPClient() {
 		// Keep-alive settings
 		DisableKeepAlives:     false,            // Enable keep-alive connections
 		
-		// Timeouts
-		TLSHandshakeTimeout:   10 * time.Second, // TLS handshake timeout
-		ResponseHeaderTimeout: 15 * time.Second, // Timeout for response headers
-		ExpectContinueTimeout: 1 * time.Second,  // Timeout for Expect: 100-continue
-		
 		// Compression
 		DisableCompression:    false,            // Enable compression
 		
