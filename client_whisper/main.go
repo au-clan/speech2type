@@ -4,6 +4,7 @@ import (
 	"encoding/binary"
 	"fmt"
 	"os"
+	"strings"
 	"sync"
 	"time"
 
@@ -272,14 +273,25 @@ func transcribeWithWhisper(audioData []byte) (string, error) {
 		return "", fmt.Errorf("whisper processing failed: %w", err)
 	}
 
-	// Extract transcription
+	// Extract transcription with proper spacing
 	var transcription string
 	for {
 		segment, err := ctx.NextSegment()
 		if err != nil {
 			break
 		}
-		transcription += segment.Text
+
+		segmentText := strings.TrimSpace(segment.Text)
+		if segmentText == "" {
+			continue
+		}
+
+		// Add space between segments, but avoid double spaces
+		if transcription != "" && !strings.HasSuffix(transcription, " ") && !strings.HasPrefix(segmentText, " ") {
+			transcription += " "
+		}
+
+		transcription += segmentText
 	}
 
 	totalTime := time.Since(startTime)
